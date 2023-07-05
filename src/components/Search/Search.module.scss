@@ -1,0 +1,89 @@
+.search-form {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius-1);
+    padding: 0;
+    position: relative;
+
+    .search-input-wrapper {
+        position: relative;
+
+        .clear-btn,
+        .loading {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 5%;
+            background-color: var(--black);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 12px;
+            height: 12px;
+            margin-top: 4px;
+            opacity: 0;
+            cursor: pointer;
+        }
+    }
+
+    input {
+        width: 200px;
+        padding: 0 10px;
+        caret-color: var(--primary-color);
+        border-radius: var(--border-radius-1);
+
+        &::placeholder {
+            font-size: 1.4rem;
+        }
+
+        &:not(:placeholder-shown)+.clear-btn,
+        &:not(:placeholder-shown)+.loading {
+            opacity: 1;
+        }
+
+    }
+
+    .loading {
+        font-size: 1.6rem;
+        background-color: transparent !important;
+        color: var(--black) !important;
+        animation: spinner 0.8s linear infinite;
+    }
+}
+
+.submit-btn {
+    display: block;
+    padding: 10px;
+    border-left: 1px solid #ddd;
+    border-top-right-radius: var(--border-radius-1);
+    border-bottom-right-radius: var(--border-radius-1);
+    transition: var(--transition-linear);
+
+    &:hover {
+        color: var(--white);
+        background-color: var(--secondary-color);
+    }
+}
+
+@media (max-width: 426px) {
+    .search-form {
+        input {
+            width: 160px;
+
+            &::placeholder {
+                font-size: 1.2rem;
+            }
+        }
+    }
+}
+
+@media (max-width:325px) {
+    .search-form {
+        input {
+            width: 140px;
+        }
+    }
+}

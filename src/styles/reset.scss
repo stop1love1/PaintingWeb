@@ -1,0 +1,52 @@
+@import 'css-reset-and-normalize';
+
+* {
+    padding: 0;
+    margin: 0;
+    outline: none;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f5f5f5;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.6rem;
+    min-height: 100vh;
+}
+
+a[href] {
+    color: var(--black);
+    text-decoration: none;
+}
+
+button,
+input {
+    outline: none;
+    border: none;
+    background: transparent;
+}
+
+button {
+    outline: none;
+    cursor: pointer;
+}
+
+button[type="submit"],
+button[type="button"] {
+    outline: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    -webkit-user-select: none;
+    object-fit: cover;
+    user-select: none;
+}

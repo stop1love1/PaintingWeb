@@ -1,0 +1,194 @@
+@import './reset.scss';
+@import './fonts.scss';
+@import './colors.scss';
+@import './variables.scss';
+
+// @media (prefers-color-scheme: white) {
+//     html {
+//         color-scheme: white;
+//     }
+// }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    color: var(--white);
+    padding: 10px 0;
+    border-radius: var(--border-radius-1);
+    background-color: var(--color-2);
+    opacity: 0.8;
+    transition: var(--transition-linear);
+
+    &:hover {
+        opacity: 1;
+    }
+}
+
+.images-list {
+    columns: unset;
+    column-count: 6;
+    padding: 0 20px;
+    transform: var(--transition-linear);
+}
+
+.item {
+    position: relative;
+    display: inline-block;
+    break-inside: avoid-column;
+    border-radius: var(--border-radius-3);
+    transition: var(--transition-linear);
+    margin-top: 20px;
+    -ms-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: zoom-in;
+
+    &:hover .overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    img {
+        border-radius: var(--border-radius-3);
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        vertical-align: middle;
+        transition: var(--transition-linear);
+    }
+
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: inherit;
+        background-color: rgba(0, 0, 0, 0.7);
+        transition: var(--transition-linear);
+        opacity: 0;
+        visibility: hidden;
+
+        .save-btn {
+            position: absolute;
+            top: 5%;
+            right: 5%;
+            color: var(--white);
+            background-color: rgb(202, 5, 5);
+            padding: 10px;
+            border-radius: var(--border-radius-3);
+            font-size: 1.4rem;
+            opacity: 0.9;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+
+        .info {
+            position: absolute;
+            bottom: 4%;
+            right: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+
+            .email {
+                background-color: #ddd;
+                border-radius: var(--border-radius-2);
+                padding: 5px 10px;
+                font-size: 1.2rem;
+                max-width: 140px;
+                text-overflow: ellipsis;
+                cursor: pointer;
+                overflow: hidden;
+
+                &:hover {
+                    background-color: var(--white);
+                }
+            }
+
+            .controls {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                button {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    background-color: #ddd;
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 50%;
+
+                    &:hover {
+                        background-color: var(--white);
+                    }
+                }
+
+                .dowload-btn:hover {
+                    color: var(--color-2);
+                }
+
+                .heart-btn:hover {
+                    color: red;
+                }
+
+            }
+        }
+    }
+}
+
+@media (max-width: 1200px) {
+    .container {
+        max-width: 100%;
+        padding: 0 40px;
+    }
+}
+
+@media (max-width: 992px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .images-list {
+        column-count: 4;
+    }
+}
+
+
+@media (max-width:769px) {
+    .images-list {
+        column-count: 3;
+
+        .overlay {
+            .info {
+                flex-direction: column;
+                row-gap: 10px;
+
+                .email {
+                    max-width: 100%;
+                }
+            }
+        }
+    }
+}
+
+
+@media (max-width:576px) {
+    .images-list {
+        column-count: 2;
+    }
+
+    .images-list {
+        padding: 0 10px;
+    }
+}

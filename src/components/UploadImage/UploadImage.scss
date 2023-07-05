@@ -1,0 +1,112 @@
+.upload-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+
+    .image-zoom {
+        width: 360px;
+        height: 360px;
+
+        img {
+            border-radius: var(--border-radius-3);
+        }
+    }
+}
+
+.card {
+    margin: 0 auto;
+    width: 350px;
+    -ms-user-select: none;
+    -webkit-user-select: none;
+    user-select: none;
+
+    &-body {
+        box-shadow: 0px 0px 10px #ddd;
+        padding: 40px 20px;
+        background-color: var(--white);
+        text-align: center;
+        border-top-left-radius: var(--border-radius-3);
+        border-top-right-radius: var(--border-radius-3);
+        display: flex;
+        flex-direction: column;
+        row-gap: 20px;
+
+        .upload-icon {
+            font-size: 3.4rem;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .upload-btn {
+            display: block;
+            width: 226px;
+            font-weight: 600;
+            margin: 0 auto;
+            color: var(--white);
+            padding: 12px 0;
+            border-radius: var(--border-radius-3);
+            background-color: var(--color-2);
+            opacity: 0.8;
+            transition: var(--transition-linear);
+            cursor: pointer;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+
+    &-footer {
+        box-shadow: 0px 5px 10px #ddd;
+        text-align: center;
+        padding: 14px 20px;
+        background-color: #00000008;
+        font-size: 1.2rem;
+        border-bottom-left-radius: var(--border-radius-3);
+        border-bottom-right-radius: var(--border-radius-3);
+
+        .keyboard {
+            margin: 0 3px;
+            padding: 4px;
+            border: 1px solid #ddd;
+            background-color: var(--white);
+        }
+    }
+}
+
+.error-message {
+    color: rgb(255, 0, 0);
+    font-size: 1.3rem;
+    line-height: 2.2rem;
+    margin-top: 20px;
+}
+
+@media (max-width: 769px) {
+    .upload-image {
+        flex-direction: column;
+    }
+
+    .upload-image {
+        .image-zoom {
+            max-width: 100%;
+        }
+    }
+
+}
+
+@media (max-width: 360px) {
+    .upload-image {
+
+        .image-zoom {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    .card {
+        width: 280px;
+    }
+}

@@ -1,0 +1,82 @@
+.login {
+    transition: var(--transition-linear);
+    padding: 60px 0;
+
+    &__form {
+        margin: 0 auto;
+        max-width: 320px;
+        transition: var(--transition-linear);
+
+        h3 {
+            font-size: 2.4rem;
+            text-align: center;
+            line-height: 4rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 10px;
+
+            label {
+                padding: 10px 0;
+            }
+
+            input {
+                font-size: 1.4rem;
+                padding: 10px;
+                border-radius: var(--border-radius-1);
+                border: 1px solid #ddd;
+
+                &::placeholder {
+                    text-transform: capitalize;
+                }
+            }
+
+            &__password {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                a {
+                    color: var(--color-2);
+                }
+            }
+
+            &__register {
+                margin-top: 20px;
+                font-size: 1.4rem;
+
+                a {
+                    color: var(--color-2);
+                }
+            }
+
+            &__loginWith {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 20px;
+                margin-top: 20px;
+                font-size: 2rem;
+
+                a {
+                    transition: var(--transition-linear);
+                    &:hover{
+                        color: var(--color-2);
+                    }
+                }
+            }
+        }
+    }
+
+    .login-btn {
+        margin-top: 20px;
+    }
+}

@@ -1,0 +1,112 @@
+.about {
+    perspective: 10000px;
+}
+
+.magic {
+    background-image: url(/src/assets/images/About___Press_Page.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    // background-attachment: fixed;
+    padding: 100px 0;
+    transform-style: preserve-3d;
+    transition: var(--transition-linear);
+
+    h1 {
+        color: var(--white);
+        text-align: center;
+        font-size: 4.6rem;
+        font-weight: 700;
+        transition: inherit;
+    }
+}
+
+.community {
+    background-image: url(/src/assets/images/Pasted_Image_12_5_17__11_29_PM.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    transform-style: preserve-3d;
+    transition: var(--transition-linear);
+    padding: 60px 0;
+
+    .wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        transition: inherit;
+    }
+
+    .left {
+        color: var(--white);
+        transition: inherit;
+
+        h2 {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        p {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            line-height: 2.6rem;
+        }
+    }
+
+    .right {
+        transition: inherit;
+
+        img {
+            width: 100%;
+            height: auto;
+            transition: inherit;
+        }
+    }
+}
+
+.net-position {
+    background-color: #24265f;
+    padding: 60px 0;
+    color: var(--white);
+    transform-style: preserve-3d;
+    transition: var(--transition-linear);
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: inherit;
+        max-width: 960px;
+        margin: 0 auto;
+    }
+
+    p {
+        padding-top: 30px;
+        margin: 0 auto;
+        text-align: center;
+        line-height: 2.4rem;
+        max-width: 960px;
+    }
+}
+
+@media (max-width: 769px) {
+    .magic {
+        h1 {
+            font-size: 4rem;
+        }
+    }
+
+    .community {
+        .wrapper {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .magic {
+        h1 {
+            font-size: 3rem;
+        }
+    }
+}
