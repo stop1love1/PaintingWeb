@@ -61,7 +61,7 @@ export default {
 }
 </script>
 <template>
-    <section class="wrapper" :class="!interactive && 'disable'">
+    <section id="detailImage" class="wrapper" :class="!interactive && 'disable'">
         <ImageZoom id="image-detail" :src="image" alt="" />
         <article class="content">
             <div class="head">
@@ -72,9 +72,10 @@ export default {
                                 <GetCode :image="image" />
                             </v-card></v-overlay>
                     </button>
-                    <button type="button" @click="handleDowload()"><font-awesome-icon
+                    <button type="button" @click="handleDowload()" :disabled="!interactive"><font-awesome-icon
                             :icon="['fas', 'download']" /></button>
-                    <button type="button" @click="handleCopyImage()"><font-awesome-icon :icon="['fas', 'copy']" /></button>
+                    <button type="button" @click="handleCopyImage()" :disabled="!interactive"><font-awesome-icon
+                            :icon="['fas', 'copy']" /></button>
                 </div>
                 <div class="right">
                     <button type="button" class="save-btn">Save</button>

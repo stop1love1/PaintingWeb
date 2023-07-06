@@ -10,6 +10,7 @@ import bg3 from './images/bg-blue.jpg';
 import netPositionGif from './images/net-position.gif';
 import sky from './images/sky.jpg';
 import stars from './images/stars.png';
+import bgCover from './images/cover.jpg';
 
 import doremon1 from './images/doremon-1.jpg';
 import doremon2 from './images/doremon-2.png';
@@ -39,6 +40,7 @@ const images = {
     stars,
     pastedImage,
     cryingCowbowEmoji,
+    bgCover,
 };
 export default images;
 

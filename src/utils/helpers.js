@@ -37,3 +37,14 @@ export const randomNumber = (from, to) => {
 export const randomImage = (images) => {
     return images[randomNumber(0, images.length - 1)];
 };
+
+export const getInitials = (name) => {
+    if(!name) {
+        return '';
+    }
+    const splitName = name.trim().split(' ');
+    if(splitName.length === 1) {
+        return splitName[0][0];
+    }
+    return splitName[0][0] + splitName[splitName.length - 1][0];
+}

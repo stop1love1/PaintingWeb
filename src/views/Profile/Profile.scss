@@ -1,0 +1,123 @@
+.profile {
+    background-color: #0a1331;
+
+    .information {
+        color: var(--white);
+        transition: var(--transition-ease-in);
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url(/src/assets/images/cover.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            filter: brightness(60%);
+        }
+
+        .abs {
+            position: relative;
+        }
+
+        .avatar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #ea6d6d;
+        }
+
+        .tabs {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            color: #ccc;
+            -webkit-user-select: none;
+            user-select: none;
+            transition: var(--transition-ease-in);
+
+            button[type="button"] {
+                position: relative;
+                font-size: 2rem;
+                transition: inherit;
+                padding: 10px 0;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    bottom: 0;
+                    right: 0;
+                    left: 0;
+                    height: 3px;
+                    background-color: var(--white);
+                    border-radius: var(--border-radius-3);
+                    opacity: 0;
+                    transition: inherit;
+                }
+
+                &:hover {
+                    color: var(--white);
+
+                    &::before {
+                        opacity: 1;
+                    }
+                }
+
+            }
+
+            .active {
+                color: var(--white);
+
+            }
+        }
+    }
+
+    .bio {
+        line-height: 2.2rem;
+        transition: var(--transition-ease-in);
+    }
+
+    .edit-btn {
+        color: rgb(255, 166, 0);
+        transition: var(--transition-ease-in-out);
+    }
+}
+
+.editor {
+    .controls {
+        gap: 20px;
+
+        .btn {
+            max-width: 200px;
+
+            &:first-child {
+                background-color: #ea6d6d;
+            }
+        }
+    }
+}
+
+@media (max-width:576px) {
+    .profile {
+        .information {
+            .avatar {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+        }
+    }
+}
