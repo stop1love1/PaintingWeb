@@ -1,6 +1,7 @@
 <script>
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import 'swiper/css';
+import { getTags } from '@/api/functions/images';
 import R from '@/assets/images';
 
 export default {
@@ -8,7 +9,8 @@ export default {
     data() {
         return {
             currentImage: R.image3,
-            isActiveTag: 0
+            isActiveTag: 0,
+            tags: [],
         };
     },
     props: {
@@ -23,6 +25,10 @@ export default {
     components: {
         Swiper,
         SwiperSlide
+    },
+    async created() {
+        const tags = await getTags();
+        this.tags = tags;
     },
     computed: {
         R() {

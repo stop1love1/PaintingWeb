@@ -3,7 +3,6 @@ import { RouterLink } from 'vue-router'
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faDownload, faHeart } from '@fortawesome/free-solid-svg-icons';
 import { faHeart as faHeartRegular } from '@fortawesome/free-regular-svg-icons';
-// import R from '@/assets/images'
 
 library.add(faDownload, faHeart, faHeartRegular);
 

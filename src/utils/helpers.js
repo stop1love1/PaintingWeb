@@ -39,12 +39,20 @@ export const randomImage = (images) => {
 };
 
 export const getInitials = (name) => {
-    if(!name) {
+    if (!name) {
         return '';
     }
     const splitName = name.trim().split(' ');
-    if(splitName.length === 1) {
+    if (splitName.length === 1) {
         return splitName[0][0];
     }
     return splitName[0][0] + splitName[splitName.length - 1][0];
-}
+};
+
+export const encodeBase64 = (str) => {
+    return btoa(str);
+};
+
+export const decodeBase64 = (str) => {
+    return atob(str);
+};

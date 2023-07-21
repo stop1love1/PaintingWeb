@@ -6,6 +6,7 @@ import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import ExproreTags from '@/components/ExproreTags';
 import Image from '@/components/Image'
 import Search from '@/components/Search';
+import { getImages } from '@/api/functions/images';
 import R from '@/assets/images'
 import './Pictures.scss'
 
@@ -16,12 +17,19 @@ export default {
     name: 'Pictures',
     data() {
         return {
-            page: 1
+            images: [],
+            page: 1,
+            totalPages: 0
         }
     },
     components: {
         // eslint-disable-next-line vue/no-reserved-component-names
         Image, VPagination, Search, ExproreTags
+    },
+    async created() {
+        const images = await getImages(this.page);
+        this.images = images.results;
+        this.totalPages = Math.ceil(images.count / 24);
     },
     computed: {
         R() {
@@ -30,7 +38,13 @@ export default {
         privateRoutes() {
             return privateRoutes
         },
-    }
+    },
+    watch: {
+        async page(newPage) {
+            const images = await getImages(newPage);
+            this.images = images.results;
+        }
+    },
 };
 </script>
 <template>
@@ -52,22 +66,11 @@ export default {
             </div>
         </section>
         <section class="images-list">
-            <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image2" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image3" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image2" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image3" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image2" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image3" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-            <Image :src="R.image2" alt="" email="abc@gmail.com" to="/" />
+            <Image v-for="image in images" :key="image.id" :src="image.link" alt="" :email="image.author"
+                :to="`/${image.id}`" />
         </section>
         <div class="text-center mt-6 ">
-            <v-pagination v-model="page" :length="4" rounded="circle"></v-pagination>
+            <v-pagination v-model="page" :length="totalPages" rounded="circle"></v-pagination>
         </div>
     </main>
 </template>

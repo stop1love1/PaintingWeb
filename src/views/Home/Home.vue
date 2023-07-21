@@ -5,6 +5,7 @@ import { Navigation, Scrollbar } from 'swiper';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/scrollbar';
+import { getImages } from '@/api/functions/images';
 import { publicRoutes, } from '@/configs/routes'
 import R from '@/assets/images'
 import Image from '@/components/Image'
@@ -16,8 +17,12 @@ export default {
   name: 'Home',
   data() {
     return {
-
+      images: [],
     }
+  },
+  async created() {
+    const images = await getImages();
+    this.images = images.results;
   },
   setup() {
     return {
@@ -38,7 +43,8 @@ export default {
     videos() {
       return videos;
     }
-  }
+  },
+
 }
 </script>
 <template>
@@ -75,19 +81,8 @@ export default {
     </section>
     <h2>Recently updated pictures</h2>
     <section class="images-list">
-      <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image2" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image3" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image2" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image3" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image2" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image3" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image1" alt="" email="abc@gmail.com" to="/" />
-      <Image :src="R.image2" alt="" email="abc@gmail.com" to="/" />
+      <Image v-for="image in images" :key="image.id" :src="image.link" alt="" :email="image.author"
+        :to="`/${image.id}`" />
     </section>
     <RouterLink :to="publicRoutes.pictures.path" class="show-more">Show more</RouterLink>
   </main>
