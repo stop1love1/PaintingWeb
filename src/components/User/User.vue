@@ -30,6 +30,7 @@ export default {
             logout();
             this.setUser(null);
             this.$router.push(`${this.publicRoutes.home.path}/@${this.user.id}`);
+            this.$toast.info('Logged out!');
         },
         viewProfile() {
             this.$router.push(`/@${this.user.id}`)

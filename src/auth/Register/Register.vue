@@ -31,13 +31,16 @@ export default {
         async handleRegister() {
             if (this.password !== this.repeatPassword) {
                 document.getElementById('repeat-password').focus();
+                this.$toast.error('Password does not match!');
                 return;
             }
             const res = await register(this.name, this.email, this.password);
             if (!res) {
+                this.$toast.error('Email exists!');
                 document.getElementById('email').focus();
             } else {
                 this.$router.push(this.privateRoutes.login.path);
+                this.$toast.success('Register successful!');
             }
         }
     }

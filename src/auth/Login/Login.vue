@@ -36,10 +36,12 @@ export default {
         async handleLogin() {
             const res = await login(this.email, this.password);
             if (!res) {
+                this.$toast.error('Password is incorrect!');
                 document.getElementById('password').focus();
             } else {
                 this.setUser(res);
                 this.$router.push(this.publicRoutes.home.path);
+                this.$toast.success('Login successful');
             }
         }
     }
