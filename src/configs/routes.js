@@ -18,6 +18,7 @@ export const publicRoutes = {
         component: () => import('@/views/Pictures'),
         meta: {
             title: 'Pictures',
+            requireAuth: true,
         },
     },
     upload: {
@@ -26,7 +27,7 @@ export const publicRoutes = {
         component: () => import('@/views/Upload'),
         meta: {
             title: 'Upload pictures',
-            requireAuth: false,
+            requireAuth: true,
         },
     },
     contact: {

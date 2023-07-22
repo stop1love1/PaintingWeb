@@ -3,6 +3,7 @@ import { RouterLink } from 'vue-router';
 import { privateRoutes } from '@/configs/routes';
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faFacebook, faGoogle, faGithub } from '@fortawesome/free-brands-svg-icons';
+import { register } from '@/api/functions/users';
 import R from '@/assets/images'
 library.add(faFacebook, faGithub, faGoogle)
 
@@ -11,7 +12,12 @@ export default {
     name: "Register",
     components: { RouterLink },
     data() {
-        return {};
+        return {
+            name: '',
+            email: '',
+            password: '',
+            repeatPassword: '',
+        };
     },
     computed: {
         R() {
@@ -19,31 +25,46 @@ export default {
         },
         privateRoutes() {
             return privateRoutes;
-        }
+        },
     },
+    methods: {
+        async handleRegister() {
+            if (this.password !== this.repeatPassword) {
+                document.getElementById('repeat-password').focus();
+                return;
+            }
+            const res = await register(this.name, this.email, this.password);
+            if (!res) {
+                document.getElementById('email').focus();
+            } else {
+                this.$router.push(this.privateRoutes.login.path);
+            }
+        }
+    }
 }
 </script>
 <template>
     <main class="py-10">
         <div class="container">
-            <form action="#" class="form">
+            <form @submit.prevent="handleRegister" class="form">
                 <h3>Register to Painting</h3>
                 <div class="row">
                     <label for="name">Name</label>
-                    <input type="text" id="name" name="name" placeholder="Name" required />
+                    <input v-model="name" type="text" id="name" name="name" placeholder="Name" required />
                 </div>
                 <div class="row">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="Email" required />
+                    <input v-model="email" type="email" id="email" name="email" placeholder="Email" required />
                 </div>
                 <div class="row">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Your password" required />
+                    <input v-model="password" type="password" id="password" name="password" placeholder="Your password"
+                        required />
                 </div>
                 <div class="row">
                     <label for="repeat-password">Repeat password</label>
-                    <input type="password" id="repeat-password" name="repeat-password" placeholder="Repeat your password"
-                        required />
+                    <input v-model="repeatPassword" type="password" id="repeat-password" name="repeat-password"
+                        placeholder="Repeat your password" required />
                 </div>
                 <button type="submit" class="mt-5 btn">Register</button>
                 <div class="row__register">

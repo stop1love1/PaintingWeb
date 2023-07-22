@@ -1,13 +1,12 @@
-import { encodeBase64, decodeBase64 } from '../utils/helpers';
 const localStorageService = {
     setItem(key, value) {
-        localStorage.setItem(encodeBase64(key), encodeBase64(value));
+        localStorage.setItem(key, value);
     },
     getItem(key) {
-        return decodeBase64(localStorage.getItem(encodeBase64(key)) || '');
+        return localStorage.getItem(key) || null;
     },
     removeItem(key) {
-        localStorage.removeItem(encodeBase64(key));
+        localStorage.removeItem(key);
     },
     clear() {
         localStorage.clear();
@@ -16,4 +15,3 @@ const localStorageService = {
 export default localStorageService;
 
 export const USER = 'user';
-export const THEME = 'theme';

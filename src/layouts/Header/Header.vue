@@ -1,5 +1,6 @@
 <script>
 import { RouterLink } from 'vue-router'
+import { mapState } from 'vuex'
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { faMagnifyingGlass, faBars, faX, faArrowRightToBracket } from '@fortawesome/free-solid-svg-icons';
 import { publicRoutes, privateRoutes } from '@/configs/routes'
@@ -21,7 +22,7 @@ export default {
     data() {
         return {
             isMenuVisiable: false,
-            menuSelected: publicRoutes.home.path
+            menuSelected: publicRoutes.home.path,
         }
     },
     computed: {
@@ -34,6 +35,7 @@ export default {
         privateRoutes() {
             return privateRoutes
         },
+        ...mapState(['user'])
 
     },
     methods: {
@@ -82,9 +84,10 @@ export default {
                 </ul>
             </div>
             <div class="nav__controls">
-                <Search id="search" action="#" placeholder="Search"/>
-                <User />
-                <!-- <RouterLink :to="privateRoutes.login.path" class="login-link"><font-awesome-icon :icon="['fas', 'arrow-right-to-bracket']" /> Login</RouterLink> -->
+                <Search id="search" action="#" placeholder="Search" />
+                <User v-if="user" />
+                <RouterLink v-if="!user" :to="privateRoutes.login.path" class="login-link"><font-awesome-icon
+                        :icon="['fas', 'arrow-right-to-bracket']" /> Login</RouterLink>
             </div>
         </nav>
     </header>
